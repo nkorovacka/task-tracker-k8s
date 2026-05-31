@@ -47,3 +47,4 @@ PostgreSQL
 ## Technologies
 
 Docker, Kubernetes, Minikube, Flask, PostgreSQL, HTML, CSS, JavaScript
+<img width="1116" height="652" alt="image" src="https://github.com/user-attachments/assets/81925324-6dbe-4182-9d4e-ec8c5fbb8a62" />
