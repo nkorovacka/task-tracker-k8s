@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kubernetes Task Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    input {
+      padding: 8px;
+      width: 70%;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    .delete {
+      margin-left: 12px;
+      color: white;
+      background: #d9534f;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes Task Tracker</h1>
+
+  <input id="taskInput" placeholder="New task" />
+  <button onclick="addTask()">Add Task</button>
+
+  <ul id="tasks"></ul>
+
+  <script>
+    const API_URL = "/api";
+
+    async function loadTasks() {
+      const res = await fetch(`${API_URL}/tasks`);
+      const tasks = await res.json();
+
+      document.getElementById("tasks").innerHTML = tasks
+        .map(task => `
+          <li>
+            ${task.title}
+            <button class="delete" onclick="deleteTask(${task.id})">Delete</button>
+          </li>
+        `)
+        .join("");
+    }
+
+    async function addTask() {
+      const input = document.getElementById("taskInput");
+      const title = input.value.trim();
+
+      if (!title) return;
+
+      await fetch(`${API_URL}/tasks`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({title})
+      });
+
+      input.value = "";
+      loadTasks();
+    }
+
+    async function deleteTask(id) {
+      await fetch(`${API_URL}/tasks/${id}`, {
+        method: "DELETE"
+      });
+
+      loadTasks();
+    }
+
+    loadTasks();
+  </script>
+</body>
+</html>
